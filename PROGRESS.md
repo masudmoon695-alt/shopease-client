@@ -15,9 +15,10 @@
   - Notes: routes added /, /account, /admin, /admin-login, /login, /seller, /signup, /seller/signup; design tokens + light/dark + next/font (Plus Jakarta/Sora) + Logo + favicon + OG done; auth calls via typed apiFetch, getSession via better-auth client; Next 16 proxy.ts used for guards; tsc/lint/build pass. Known gaps: backend session user type lacks role (cast), full seller pending screen in Phase 5, Google social not fully wired.
 
 ## Phase 2 - Storefront
-- [ ] Header (search suggestions, mega menu, mini cart), footer, mobile nav
-- [ ] Home (hero, deals, categories, carousels, brands, banners, etc.)
-- [ ] Product listing + filters + sort + URL sync, search page
+- [x] Header (search suggestions, mega menu, mini cart), footer, mobile nav
+- [x] Home (hero, deals, categories, carousels, brands, banners, etc.)
+- [x] Product listing + filters + sort + URL sync, search page
+  - Notes: /products + /search pages render ProductListing (client fetch /products + /categories, client-side filter/sort/paginate PAGE_SIZE 12); URL-synced via useSearchParams + router.replace (sort/category/min/max/inStock/discountOnly/q/page/layout); mobile filter bottom sheet + desktop sidebar; grid/list toggle (ProductCard layout prop); result count + pagination + skeletons + empty state + active filter chips/clear all.
 - [ ] Product detail (gallery, tabs, reviews, related, sticky mobile bar)
 - [ ] Compare, recently viewed, shop page, static pages, 404/error
 ## Phase 3 - Cart, checkout, payment

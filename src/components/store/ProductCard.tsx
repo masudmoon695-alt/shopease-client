@@ -13,9 +13,10 @@ import { cn } from "@/lib/utils";
 interface ProductCardProps {
   product: Product;
   className?: string;
+  layout?: "grid" | "list";
 }
 
-export function ProductCard({ product, className }: ProductCardProps) {
+export function ProductCard({ product, className, layout = "grid" }: ProductCardProps) {
   const router = useRouter();
   const addItem = useCartStore((s) => s.addItem);
   const wishlist = useWishlistStore((s) => s.productIds);
@@ -34,11 +35,11 @@ export function ProductCard({ product, className }: ProductCardProps) {
   };
 
   return (
-    <div className={cn("group relative flex flex-col rounded-2xl border border-border bg-surface shadow-card transition-all hover:-translate-y-1 hover:shadow-[0_18px_44px_-18px_rgba(99,102,241,0.45)]", className)}>
+    <div className={cn("group relative flex w-full rounded-2xl border border-border bg-surface shadow-card transition-all hover:-translate-y-1 hover:shadow-[0_18px_44px_-18px_rgba(99,102,241,0.45)]", layout === "list" ? "flex-row overflow-hidden" : "flex flex-col", className)}>
       <button
         type="button"
         onClick={() => router.push(`/products/${product.slug ?? product.id}`)}
-        className="block aspect-square w-full overflow-hidden rounded-t-2xl bg-surface-2"
+        className={cn("relative block overflow-hidden bg-surface-2", layout === "list" ? "h-40 w-40 shrink-0" : "aspect-square w-full rounded-t-2xl")}
         aria-label={product.title}
       >
         {product.images?.[0] ? (

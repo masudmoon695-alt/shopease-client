@@ -6,4 +6,4 @@
 
 ## UNRESOLVED / KNOWN GAPS
 
-- None yet (Phase 0).
+- Backend (http://localhost:5000) was not reachable during Phase 2 smoke tests (curl /api/health -> 000). Frontend relies on docs/API_MAP.md shapes; dev server smoke test deferred until backend is up.
