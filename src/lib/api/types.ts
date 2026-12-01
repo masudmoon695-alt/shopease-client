@@ -63,6 +63,19 @@ export interface ProductReview {
 
 export type ProductReviewsResponse = ProductReview[] | { reviews?: ProductReview[]; rating?: number; reviews_count?: number };
 
+export interface Shop {
+  id: string;
+  name?: string;
+  slug?: string;
+  description?: string | null;
+  logo?: string | null;
+  banner?: string | null;
+  phone?: string | null;
+  address?: string | null;
+  rating?: number;
+  products_count?: number;
+}
+
 export interface ApiErrorShape {
   message?: string;
   error?: string;

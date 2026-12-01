@@ -21,7 +21,9 @@
   - Notes: /products + /search pages render ProductListing (client fetch /products + /categories, client-side filter/sort/paginate PAGE_SIZE 12); URL-synced via useSearchParams + router.replace (sort/category/min/max/inStock/discountOnly/q/page/layout); mobile filter bottom sheet + desktop sidebar; grid/list toggle (ProductCard layout prop); result count + pagination + skeletons + empty state + active filter chips/clear all.
 - [x] Product detail (gallery, tabs, reviews, related, sticky mobile bar)
   - Notes: /products/[slug] server page (metadata + JSON-LD Product, notFound on bad slug) -> ProductDetail client (gallery w/ thumbnails, hover zoom, swipe, lightbox, price/stock/savings, qty stepper, add/buy, wishlist, share, tabs: description/specifications/features/reviews/delivery, reviews breakdown+list, related query, sticky mobile add-to-cart bar). Product type + lib/api/products.ts added (description/warranty/reviews). Lint errors fixed (<a> -> Link in home + promo banners). Known gaps: review write/edit + helpful votes + seller card not wired.
-- [ ] Compare, recently viewed, shop page, static pages, 404/error
+- [x] Compare, recently viewed, shop page, static pages, 404/error
+  - Notes: /compare (CompareView: up to 4 via useCompareStore, by-ids query, spec comparison table); /shop/[slug] (ShopDetail w/ banner/logo + products); static pages /about /contact (ContactForm -> POST /api/contact, /faq (FaqAccordion), /shipping, /returns, /privacy, /terms; root not-found w/ search form + popular links, error.tsx. Home recently-viewed done earlier.
+- [x] Phase 2 complete — storefront done; moving to Phase 3 (cart, checkout, payment)
 ## Phase 3 - Cart, checkout, payment
 - [ ] Cart (guest + server), coupon, free-delivery bar
 - [ ] Checkout steps, address, payment method cards (COD/bKash/Nagad/Visa/Mastercard)

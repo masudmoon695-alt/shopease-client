@@ -1,11 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { Heart, ShoppingCart, Star } from "lucide-react";
+import { Heart, GitCompare, ShoppingCart, Star } from "lucide-react";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { useCartStore } from "@/stores/useCartStore";
 import { useWishlistStore } from "@/stores/useWishlistStore";
+import { useCompareStore } from "@/stores/useCompareStore";
 import type { Product } from "@/lib/api/types";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -21,6 +22,8 @@ export function ProductCard({ product, className, layout = "grid" }: ProductCard
   const addItem = useCartStore((s) => s.addItem);
   const wishlist = useWishlistStore((s) => s.productIds);
   const toggleWishlist = useWishlistStore((s) => s.toggle);
+  const compareIds = useCompareStore((s) => s.productIds);
+  const toggleCompare = useCompareStore((s) => s.toggle);
 
   const price = product.price ?? 0;
   const discountPrice = product.discount_price ?? null;
@@ -28,6 +31,7 @@ export function ProductCard({ product, className, layout = "grid" }: ProductCard
   const outOfStock = (product.stock ?? 0) <= 0;
   const lowStock = !outOfStock && (product.stock ?? 0) <= 5;
   const wished = wishlist.includes(product.slug ?? product.id);
+  const comparing = compareIds.includes(product.slug ?? product.id);
 
   const addToCart = () => {
     addItem(product.slug ?? product.id, 1);
@@ -59,9 +63,23 @@ export function ProductCard({ product, className, layout = "grid" }: ProductCard
         type="button"
         onClick={() => toggleWishlist(product.slug ?? product.id)}
         aria-label="Toggle wishlist"
+        aria-pressed={wished}
         className="absolute right-3 top-3 z-10 flex size-9 items-center justify-center rounded-full bg-background/80 text-foreground backdrop-blur transition-transform hover:scale-110"
       >
         <Heart className={cn("size-4", wished ? "fill-danger text-danger" : "text-text-muted")} />
+      </button>
+
+      <button
+        type="button"
+        onClick={() => toggleCompare(product.slug ?? product.id)}
+        aria-label="Toggle compare"
+        aria-pressed={comparing}
+        className={cn(
+          "absolute right-11 top-3 z-10 flex size-9 items-center justify-center rounded-full bg-background/80 text-foreground backdrop-blur transition-all hover:scale-110",
+          comparing ? "text-primary" : "text-text-muted",
+        )}
+      >
+        <GitCompare className={cn("size-4", comparing && "fill-primary text-primary")} />
       </button>
 
       <div className="flex flex-1 flex-col gap-2 p-4">
