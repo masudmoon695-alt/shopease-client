@@ -19,7 +19,8 @@
 - [x] Home (hero, deals, categories, carousels, brands, banners, etc.)
 - [x] Product listing + filters + sort + URL sync, search page
   - Notes: /products + /search pages render ProductListing (client fetch /products + /categories, client-side filter/sort/paginate PAGE_SIZE 12); URL-synced via useSearchParams + router.replace (sort/category/min/max/inStock/discountOnly/q/page/layout); mobile filter bottom sheet + desktop sidebar; grid/list toggle (ProductCard layout prop); result count + pagination + skeletons + empty state + active filter chips/clear all.
-- [ ] Product detail (gallery, tabs, reviews, related, sticky mobile bar)
+- [x] Product detail (gallery, tabs, reviews, related, sticky mobile bar)
+  - Notes: /products/[slug] server page (metadata + JSON-LD Product, notFound on bad slug) -> ProductDetail client (gallery w/ thumbnails, hover zoom, swipe, lightbox, price/stock/savings, qty stepper, add/buy, wishlist, share, tabs: description/specifications/features/reviews/delivery, reviews breakdown+list, related query, sticky mobile add-to-cart bar). Product type + lib/api/products.ts added (description/warranty/reviews). Lint errors fixed (<a> -> Link in home + promo banners). Known gaps: review write/edit + helpful votes + seller card not wired.
 - [ ] Compare, recently viewed, shop page, static pages, 404/error
 ## Phase 3 - Cart, checkout, payment
 - [ ] Cart (guest + server), coupon, free-delivery bar

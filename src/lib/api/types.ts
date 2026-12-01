@@ -45,7 +45,23 @@ export interface Product {
   sold_count?: number;
   created_at?: string;
   endDate?: string;
+  description?: string | null;
+  warranty?: string | null;
 }
+
+export interface ProductReview {
+  id: string;
+  product_id?: string;
+  user_id?: string;
+  user?: { id?: string; name?: string | null; image?: string | null } | null;
+  rating?: number;
+  comment?: string | null;
+  created_at?: string;
+  helpful?: number;
+  is_hidden?: boolean;
+}
+
+export type ProductReviewsResponse = ProductReview[] | { reviews?: ProductReview[]; rating?: number; reviews_count?: number };
 
 export interface ApiErrorShape {
   message?: string;

@@ -15,6 +15,7 @@ import { HomeNewsletter } from "@/components/store/home/HomeNewsletter";
 import { HomeRecentlyViewed } from "@/components/store/home/HomeRecentlyViewed";
 import { Logo } from "@/components/logo/Logo";
 import { buttonVariants } from "@/components/ui/button";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "ShopEase — Genuine PC Parts & Laptops",
@@ -44,9 +45,9 @@ export default function Home() {
           <Logo iconOnly />
           <h2 className="font-display text-3xl font-bold tracking-tight">Ready to build your next rig?</h2>
           <p className="max-w-xl text-white/85">Shop genuine PC parts with official warranty and fast delivery.</p>
-          <a href="/products" className={buttonVariants({ size: "lg", variant: "secondary" })}>
+          <Link href="/products" className={buttonVariants({ size: "lg", variant: "secondary" })}>
             Start shopping
-          </a>
+          </Link>
         </div>
       </section>
     </StoreShell>
