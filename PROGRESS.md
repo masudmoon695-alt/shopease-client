@@ -32,8 +32,8 @@
 - [x] Payment success/fail/cancel pages, retry, order success
   - Notes: /payment/success, /payment/fail, /payment/cancel (PaymentResult) w/ status poll, retry (/api/payments/retry/:id), view orders / continue shopping.
 ## Phase 4 - Customer account
-- [ ] Overview, profile + photo, addresses, orders, order detail + timeline,
-      cancel, invoice, reviews, wishlist, notifications, track order
+- [x] Overview, profile + photo, addresses, orders, order detail + timeline, cancel, invoice, reviews, wishlist, notifications, track order
+  - Notes: /account (+ layout w/ AccountShell), /account/profile (photo upload via /api/uploads/image + PATCH /api/me, password change), /account/addresses, /account/orders + /account/orders/[id] (OrderTimeline, cancel, print invoice), /account/wishlist, /account/reviews, /account/notifications, /account/track. Known gaps: server-side cart merge, review write/edit endpoints not available, notifications mark-read (no endpoint).
 ## Phase 5 - Seller dashboard
 - [ ] Overview, products CRUD + images, inventory, orders + status, reviews,
       earnings, shop profile, settings
