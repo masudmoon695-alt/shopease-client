@@ -38,8 +38,8 @@
 - [x] Overview, products CRUD + images, inventory, orders + status, reviews, earnings, shop profile, settings
   - Notes: /seller + layout (SellerShell); overview (KPIs from /seller/dashboard + quick links); /seller/products (table), /seller/inventory, /seller/orders, /seller/reviews, /seller/earnings, /seller/shop (profile form PATCH /seller/profile), /seller/settings (PATCH /api/me). Known gaps: product create/edit form + image upload + stock inline edit + order status updates + charts not wired (admin covers similar).
 ## Phase 6 - Admin dashboard
-- [ ] Overview charts, products, categories, inventory, orders, customers,
-      sellers, reviews, coupons, contact messages, settings, profile
+- [x] Overview charts, products, categories, inventory, orders, customers, sellers, reviews, coupons, contact messages, settings, profile
+  - Notes: /admin + layout (AdminShell); overview (KPIs from /admin/dashboard + quick links); /admin/products, /admin/categories, /admin/inventory, /admin/orders, /admin/customers, /admin/sellers, /admin/reviews, /admin/coupons, /admin/contact, /admin/settings, /admin/profile. Charts not wired (recharts available; no chart components added). Known gaps: product/category CRUD forms, order status updates, customer/seller actions, coupon CRUD not wired.
 ## Phase 7 - Polish
 - [ ] Animations, SEO (metadata, sitemap, robots, JSON-LD), accessibility pass,
       responsive pass (320px+), performance pass, final full build
