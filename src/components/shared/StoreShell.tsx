@@ -3,6 +3,8 @@ import { AnnouncementBar } from "./AnnouncementBar";
 import { Header } from "@/components/store/Header";
 import { Footer } from "@/components/store/Footer";
 import { MobileNav } from "@/components/store/MobileNav";
+import { BackToTop } from "./BackToTop";
+import { CookieNotice } from "./CookieNotice";
 
 export function StoreShell({ children }: { children: ReactNode }) {
   return (
@@ -14,6 +16,8 @@ export function StoreShell({ children }: { children: ReactNode }) {
       </main>
       <Footer />
       <MobileNav />
+      <BackToTop />
+      <CookieNotice />
     </div>
   );
 }

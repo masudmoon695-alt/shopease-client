@@ -63,7 +63,6 @@ export function PaymentResult({ mode, orderId }: PaymentResultProps) {
       }
     };
     const toastFallback = () => {
-      // eslint-disable-next-line no-alert
       alert("Could not retry payment. Please try again from your orders.");
     };
     return (
@@ -96,7 +95,6 @@ export function PaymentResult({ mode, orderId }: PaymentResultProps) {
                 const url = (res.gatewayUrl ?? res.url ?? res.gateway_url) as string | undefined;
                 if (url) window.location.assign(url);
               } catch {
-                // eslint-disable-next-line no-alert
                 alert("Could not retry payment. Please try again from your orders.");
               }
             }}

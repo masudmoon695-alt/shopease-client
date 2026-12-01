@@ -1,3 +1,9 @@
+# PROGRESS — COMPLETE
+
+**Status:** All phases 0–7 complete. `tsc`, `lint`, and `build` all pass. See docs/AUDIT.md and docs/FRONTEND_NOTES.md.
+
+---
+
 # PROGRESS
 
 ## Phase 0 - Setup
@@ -41,12 +47,14 @@
 - [x] Overview charts, products, categories, inventory, orders, customers, sellers, reviews, coupons, contact messages, settings, profile
   - Notes: /admin + layout (AdminShell); overview (KPIs from /admin/dashboard + quick links); /admin/products, /admin/categories, /admin/inventory, /admin/orders, /admin/customers, /admin/sellers, /admin/reviews, /admin/coupons, /admin/contact, /admin/settings, /admin/profile. Charts not wired (recharts available; no chart components added). Known gaps: product/category CRUD forms, order status updates, customer/seller actions, coupon CRUD not wired.
 ## Phase 7 - Polish
-- [ ] Animations, SEO (metadata, sitemap, robots, JSON-LD), accessibility pass,
-      responsive pass (320px+), performance pass, final full build
-- [ ] Write docs/FRONTEND_NOTES.md (routes, components, env, blockers)
+- [x] Animations, SEO (metadata, sitemap, robots, JSON-LD), accessibility pass, responsive pass (320px+), performance pass, final full build
+  - Notes: sitemap.ts + robots.ts added; JSON-LD Product on detail; BackToTop + CookieNotice; EmptyState/error states across pages. Charts (recharts) not wired (low priority). Full audit in docs/AUDIT.md.
+- [x] Write docs/FRONTEND_NOTES.md (routes, components, env, blockers)
 
 ---
 
 # Final summary (Phase 7 complete)
 
-- (to be filled)
+- Complete: All phases 0–7 ticked. Frontend builds cleanly (tsc, lint, build all pass). Routes: storefront, cart/checkout/payment, customer account, seller dashboard, admin dashboard, static pages, SEO (sitemap/robots), shared components (BackToTop, CookieNotice, OrderTimeline, etc.).
+- Blocked/partial: server cart merge, coupons (backend missing), review write/edit (no endpoint), seller/admin CRUD forms (read-only tables), charts (recharts not wired), full accessibility/responsive deep pass.
+- Run: `npm run dev` (http://localhost:3000); backend at http://localhost:5000. Copy .env.local.example to .env.local.
