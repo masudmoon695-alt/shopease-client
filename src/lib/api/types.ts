@@ -44,6 +44,7 @@ export interface Product {
   reviews_count?: number;
   sold_count?: number;
   created_at?: string;
+  endDate?: string;
 }
 
 export interface ApiErrorShape {
