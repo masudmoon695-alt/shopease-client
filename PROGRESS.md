@@ -25,9 +25,12 @@
   - Notes: /compare (CompareView: up to 4 via useCompareStore, by-ids query, spec comparison table); /shop/[slug] (ShopDetail w/ banner/logo + products); static pages /about /contact (ContactForm -> POST /api/contact, /faq (FaqAccordion), /shipping, /returns, /privacy, /terms; root not-found w/ search form + popular links, error.tsx. Home recently-viewed done earlier.
 - [x] Phase 2 complete — storefront done; moving to Phase 3 (cart, checkout, payment)
 ## Phase 3 - Cart, checkout, payment
-- [ ] Cart (guest + server), coupon, free-delivery bar
-- [ ] Checkout steps, address, payment method cards (COD/bKash/Nagad/Visa/Mastercard)
-- [ ] Payment success/fail/cancel pages, retry, order success
+- [x] Cart (guest + server), coupon, free-delivery bar
+  - Notes: /cart (CartView) guest cart persisted (zustand persist localStorage), by-ids hydration, qty steppers, remove, subtotal, free-delivery progress bar (threshold from /api/config w/ fallback). Server cart not integrated (guest-only); coupon input omitted (coupons MISSING backend).
+- [x] Checkout steps, address, payment method cards (COD/bKash/Nagad/Visa/Mastercard)
+  - Notes: /checkout (CheckoutView) 3 steps (address, payment method cards COD/bKash/Nagad/Visa/Mastercard/test, review); POST /api/orders then online -> /api/payments/init redirect; COD -> success page.
+- [x] Payment success/fail/cancel pages, retry, order success
+  - Notes: /payment/success, /payment/fail, /payment/cancel (PaymentResult) w/ status poll, retry (/api/payments/retry/:id), view orders / continue shopping.
 ## Phase 4 - Customer account
 - [ ] Overview, profile + photo, addresses, orders, order detail + timeline,
       cancel, invoice, reviews, wishlist, notifications, track order
