@@ -1,0 +1,45 @@
+# PROGRESS
+
+## Phase 0 - Setup
+- [x] Read docs/API_MAP.md and Parts 2 and 3 of AGENTS.md; check installed versions
+- [x] Create branch, .env.local.example, docs/DECISIONS.md, docs/BLOCKERS.md
+
+## Phase 1 - Foundation
+- [x] Tailwind tokens, light/dark themes, fonts, Logo, favicon, OG image
+- [x] Base ui components, toasts, skeletons, empty/error states
+- [x] API client, auth client, query provider, stores
+- [x] Layouts: store shell, auth shell, account shell, seller shell, admin shell
+- [x] Auth pages: /login, /signup, /seller/signup, /admin-login (hidden), Google
+- [x] Route guards (middleware + client), role redirects
+- [x] ImageUploader (profile photo, product gallery, shop logo/banner)
+  - Notes: routes added /, /account, /admin, /admin-login, /login, /seller, /signup, /seller/signup; design tokens + light/dark + next/font (Plus Jakarta/Sora) + Logo + favicon + OG done; auth calls via typed apiFetch, getSession via better-auth client; Next 16 proxy.ts used for guards; tsc/lint/build pass. Known gaps: backend session user type lacks role (cast), full seller pending screen in Phase 5, Google social not fully wired.
+
+## Phase 2 - Storefront
+- [ ] Header (search suggestions, mega menu, mini cart), footer, mobile nav
+- [ ] Home (hero, deals, categories, carousels, brands, banners, etc.)
+- [ ] Product listing + filters + sort + URL sync, search page
+- [ ] Product detail (gallery, tabs, reviews, related, sticky mobile bar)
+- [ ] Compare, recently viewed, shop page, static pages, 404/error
+## Phase 3 - Cart, checkout, payment
+- [ ] Cart (guest + server), coupon, free-delivery bar
+- [ ] Checkout steps, address, payment method cards (COD/bKash/Nagad/Visa/Mastercard)
+- [ ] Payment success/fail/cancel pages, retry, order success
+## Phase 4 - Customer account
+- [ ] Overview, profile + photo, addresses, orders, order detail + timeline,
+      cancel, invoice, reviews, wishlist, notifications, track order
+## Phase 5 - Seller dashboard
+- [ ] Overview, products CRUD + images, inventory, orders + status, reviews,
+      earnings, shop profile, settings
+## Phase 6 - Admin dashboard
+- [ ] Overview charts, products, categories, inventory, orders, customers,
+      sellers, reviews, coupons, contact messages, settings, profile
+## Phase 7 - Polish
+- [ ] Animations, SEO (metadata, sitemap, robots, JSON-LD), accessibility pass,
+      responsive pass (320px+), performance pass, final full build
+- [ ] Write docs/FRONTEND_NOTES.md (routes, components, env, blockers)
+
+---
+
+# Final summary (Phase 7 complete)
+
+- (to be filled)
