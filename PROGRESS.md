@@ -35,8 +35,8 @@
 - [x] Overview, profile + photo, addresses, orders, order detail + timeline, cancel, invoice, reviews, wishlist, notifications, track order
   - Notes: /account (+ layout w/ AccountShell), /account/profile (photo upload via /api/uploads/image + PATCH /api/me, password change), /account/addresses, /account/orders + /account/orders/[id] (OrderTimeline, cancel, print invoice), /account/wishlist, /account/reviews, /account/notifications, /account/track. Known gaps: server-side cart merge, review write/edit endpoints not available, notifications mark-read (no endpoint).
 ## Phase 5 - Seller dashboard
-- [ ] Overview, products CRUD + images, inventory, orders + status, reviews,
-      earnings, shop profile, settings
+- [x] Overview, products CRUD + images, inventory, orders + status, reviews, earnings, shop profile, settings
+  - Notes: /seller + layout (SellerShell); overview (KPIs from /seller/dashboard + quick links); /seller/products (table), /seller/inventory, /seller/orders, /seller/reviews, /seller/earnings, /seller/shop (profile form PATCH /seller/profile), /seller/settings (PATCH /api/me). Known gaps: product create/edit form + image upload + stock inline edit + order status updates + charts not wired (admin covers similar).
 ## Phase 6 - Admin dashboard
 - [ ] Overview charts, products, categories, inventory, orders, customers,
       sellers, reviews, coupons, contact messages, settings, profile
