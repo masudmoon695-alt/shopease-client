@@ -1,26 +1,51 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { apiFetch } from "@/lib/api/client";
+import { getBestSellers } from "@/lib/api/products";
 import type { Product } from "@/lib/api/types";
-import { ProductCard } from "@/components/store/ProductCard";
+import { ProductCard, ProductCardSkeleton } from "@/components/store/ProductCard";
+import { SectionHeader } from "@/components/shared/SectionHeader";
+import { StaggerGrid, StaggerItem } from "@/components/shared/MotionPrimitives";
 
-export function HomeBestSellers() {
-  const { data } = useQuery({ queryKey: ["products", "best-sellers"], queryFn: () => apiFetch<Product[]>("/products/best-sellers") });
+export function HomeBestSellers({ initialBestSellers }: { initialBestSellers?: Product[] }) {
+  const { data, isPending } = useQuery({
+    queryKey: ["products", "best-sellers"],
+    queryFn: getBestSellers,
+    initialData: initialBestSellers && initialBestSellers.length > 0 ? initialBestSellers : undefined,
+    staleTime: 60 * 1000,
+  });
 
-  if (!data || data.length === 0) {
-    return null;
+  const list = data ?? [];
+
+  if (isPending && list.length === 0) {
+    return (
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <ProductCardSkeleton key={i} />
+          ))}
+        </div>
+      </section>
+    );
   }
 
+  if (list.length === 0) return null;
+
   return (
-    <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <h2 className="font-display text-3xl font-bold tracking-tight">Best sellers</h2>
-      <p className="mt-1 text-sm text-text-muted">Most loved by our customers.</p>
-      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {data.slice(0, 4).map((p) => (
-          <ProductCard key={p.id} product={p} />
+    <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+      <SectionHeader
+        eyebrow="Customer favourites"
+        title="Best sellers"
+        subtitle="Most ordered products across Bangladesh this week."
+        viewAllHref="/products?sort=best-selling"
+      />
+      <StaggerGrid className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {list.slice(0, 8).map((p) => (
+          <StaggerItem key={p.id}>
+            <ProductCard product={p} />
+          </StaggerItem>
         ))}
-      </div>
+      </StaggerGrid>
     </section>
   );
 }

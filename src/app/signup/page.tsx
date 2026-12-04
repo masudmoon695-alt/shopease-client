@@ -66,8 +66,14 @@ export default function SignupPage() {
       toast.success("Account created. Welcome to ShopEase!");
       router.push("/");
     } catch (error) {
-      const message = (error as { message?: string })?.message ?? "Unable to create account. Please try again.";
-      toast.error(message);
+      const apiError = error as { status?: number; message?: string; retryAfter?: number };
+      if (apiError.status === 429) {
+        const seconds = apiError.retryAfter ?? 60;
+        toast.error(`Too many attempts. Try again in ${seconds} seconds.`);
+      } else {
+        const message = apiError.message ?? "Unable to create account. Please try again.";
+        toast.error(message);
+      }
     } finally {
       setLoading(false);
     }
@@ -75,10 +81,19 @@ export default function SignupPage() {
 
   const google = async () => {
     try {
-      await apiFetch("/auth/sign-in/social", {
+      const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+      const result = await apiFetch<{ url: string }>("/auth/sign-in/social", {
         method: "POST",
-        body: { provider: "google" },
+        body: {
+          provider: "google",
+          callbackURL: `${appUrl}/login?social=success`,
+          errorCallbackURL: `${appUrl}/login?error=google_failed`,
+          newUserCallbackURL: `${appUrl}/signup?social=new`,
+        },
       });
+      if (result?.url) {
+        window.location.href = result.url;
+      }
     } catch {
       toast.error("Google sign-in is unavailable right now.");
     }
@@ -89,7 +104,7 @@ export default function SignupPage() {
   return (
     <div className="grid min-h-dvh grid-cols-1 md:grid-cols-2">
       <AuthBrandPanel />
-      <div className="flex min-h-dvh flex-col items-center justify-center px-6 py-16 md:col-start-2 md:w-1/2 md:min-h-0 md:px-16">
+      <div className="flex min-h-dvh flex-col items-center justify-center bg-background px-6 py-12 sm:px-12 lg:px-16">
         <div className="w-full max-w-md">
           <h1 className="font-display text-3xl font-bold tracking-tight">Create your account</h1>
           <p className="mt-2 text-sm text-text-muted">Join ShopEase for genuine PC parts and laptops.</p>

@@ -1,23 +1,53 @@
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { Suspense, useState, useEffect } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useQuery } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
-import { Loader2 } from "lucide-react";
+import { ArrowLeft, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { authClient } from "@/lib/auth";
 import { apiFetch } from "@/lib/api/client";
+import { getSiteConfig } from "@/lib/api/products";
 import type { User } from "@/lib/api/types";
 import { loginSchema, type LoginValues } from "@/lib/schemas/auth";
 import { AuthBrandPanel } from "@/components/auth/AuthBrandPanel";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
-export default function LoginPage() {
+function getSafeNext(raw: string | null): string | null {
+  if (!raw) return null;
+  if (!raw.startsWith("/") || raw.startsWith("//")) return null;
+  return raw;
+}
+
+function LoginForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const nextUrl = getSafeNext(searchParams.get("next"));
   const [loading, setLoading] = useState(false);
+
+  // Handle Google OAuth error callback
+  useEffect(() => {
+    const error = searchParams.get("error");
+    if (error === "google_failed") {
+      toast.error("Google sign-in failed. Please try again or use email/password.");
+      // Clean up the URL
+      router.replace("/login" + (nextUrl ? `?next=${encodeURIComponent(nextUrl)}` : ""), { scroll: false });
+    } else if (error) {
+      toast.error(`Sign-in error: ${error}`);
+      router.replace("/login" + (nextUrl ? `?next=${encodeURIComponent(nextUrl)}` : ""), { scroll: false });
+    }
+  }, [searchParams, router, nextUrl]);
+
+  const { data: config } = useQuery({
+    queryKey: ["config"],
+    queryFn: getSiteConfig,
+    staleTime: 5 * 60 * 1000,
+  });
+
   const {
     register,
     handleSubmit,
@@ -37,13 +67,24 @@ export default function LoginPage() {
       const session = await authClient.getSession();
       const user = (session.data?.user ?? null) as User | null;
       toast.success("Welcome back to ShopEase");
-      if (user?.role === "seller") router.push("/seller");
-      else if (user?.role === "admin") router.push("/admin");
-      else router.push("/account");
+      if (user?.role === "admin") {
+        router.push("/admin");
+      } else if (user?.role === "seller") {
+        router.push("/seller");
+      } else {
+        router.push(nextUrl ?? "/");
+      }
+      router.refresh();
     } catch (error) {
-      const message =
-        (error as { message?: string })?.message ?? "Unable to sign in. Please try again.";
-      toast.error(message);
+      const apiError = error as { status?: number; message?: string; retryAfter?: number };
+      if (apiError.status === 429) {
+        const seconds = apiError.retryAfter ?? 60;
+        toast.error(`Too many attempts. Try again in ${seconds} seconds.`);
+      } else {
+        const message =
+          apiError.message ?? "Unable to sign in. Please try again.";
+        toast.error(message);
+      }
     } finally {
       setLoading(false);
     }
@@ -51,22 +92,43 @@ export default function LoginPage() {
 
   const google = async () => {
     try {
-      await apiFetch("/auth/sign-in/social", {
+      const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+      const result = await apiFetch<{ url: string }>("/auth/sign-in/social", {
         method: "POST",
-        body: { provider: "google" },
+        body: {
+          provider: "google",
+          callbackURL: `${appUrl}/login?social=success`,
+          errorCallbackURL: `${appUrl}/login?error=google_failed`,
+          newUserCallbackURL: `${appUrl}/signup?social=new`,
+        },
       });
+      if (result?.url) {
+        window.location.href = result.url;
+      }
     } catch {
       toast.error("Google sign-in is unavailable right now.");
     }
   };
 
+  const passwordResetEnabled = config?.features?.passwordReset === true;
+
   return (
     <div className="grid min-h-dvh grid-cols-1 md:grid-cols-2">
       <AuthBrandPanel />
-      <div className="flex min-h-dvh flex-col items-center justify-center px-6 py-16 md:col-start-2 md:flex md:w-1/2 md:min-h-0 md:px-16">
+      <div className="flex min-h-dvh flex-col items-center justify-center bg-background px-6 py-12 sm:px-12 lg:px-16">
         <div className="w-full max-w-md">
-          <h1 className="font-display text-3xl font-bold tracking-tight">Welcome back</h1>
-          <p className="mt-2 text-sm text-text-muted">Sign in to shop genuine PC parts and laptops.</p>
+          <Link
+            href="/"
+            className="mb-6 inline-flex items-center gap-1.5 text-xs font-semibold text-text-muted transition-colors hover:text-primary"
+          >
+            <ArrowLeft className="size-3.5" /> Back to store
+          </Link>
+          <h1 className="font-display text-3xl font-extrabold tracking-tight text-foreground">
+            Welcome back
+          </h1>
+          <p className="mt-2 text-sm text-text-muted">
+            Sign in to shop genuine PC parts and laptops.
+          </p>
 
           <form className="mt-8 space-y-4" onSubmit={handleSubmit(onSubmit)} noValidate>
             <div className="space-y-2">
@@ -95,11 +157,13 @@ export default function LoginPage() {
             </div>
             <div className="flex items-center justify-between pt-1">
               <label className="flex items-center gap-2 text-sm text-text-muted">
-                <input type="checkbox" className="size-4 rounded border-border" defaultChecked /> Remember me
+                <input type="checkbox" className="size-4 rounded border-border accent-primary" defaultChecked /> Remember me
               </label>
-              <Link href="/forgot-password" className="text-sm font-medium text-primary hover:underline">
-                Forgot password?
-              </Link>
+              {passwordResetEnabled ? (
+                <Link href="/forgot-password" className="text-sm font-medium text-primary hover:underline">
+                  Forgot password?
+                </Link>
+              ) : null}
             </div>
             <Button type="submit" size="lg" className="w-full" disabled={loading}>
               {loading ? <Loader2 className="animate-spin" /> : null}
@@ -121,8 +185,20 @@ export default function LoginPage() {
             New to ShopEase?{" "}
             <Link href="/signup" className="font-semibold text-primary hover:underline">Create an account</Link>
           </p>
+          <p className="mt-2 text-center text-sm text-text-muted">
+            Want to sell?{" "}
+            <Link href="/seller/signup" className="font-semibold text-primary hover:underline">Become a seller</Link>
+          </p>
         </div>
       </div>
     </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={null}>
+      <LoginForm />
+    </Suspense>
   );
 }

@@ -1,27 +1,29 @@
-import { ShieldCheck, Truck, BadgeCheck, RotateCcw, CreditCard } from "lucide-react";
+import { BadgeCheck, CreditCard, ShieldCheck, Truck } from "lucide-react";
 
 const ITEMS = [
-  { icon: BadgeCheck, title: "Genuine products", text: "Sourced from brands or authorised distributors." },
-  { icon: ShieldCheck, title: "Official warranty", text: "Full manufacturer warranty on all items." },
-  { icon: Truck, title: "Fast delivery", text: "Across Bangladesh, inside Dhaka within 24h." },
-  { icon: CreditCard, title: "Secure payment", text: "COD, bKash, Nagad, Visa and Mastercard." },
-  { icon: RotateCcw, title: "Easy returns", text: "30-day hassle-free returns." },
+  { icon: BadgeCheck, title: "100% Genuine", text: "Sourced from authorised brands" },
+  { icon: ShieldCheck, title: "Official Warranty", text: "Full manufacturer coverage" },
+  { icon: Truck, title: "Fast BD Delivery", text: "24h Dhaka · 48-72h nationwide" },
+  { icon: CreditCard, title: "Secure Payments", text: "COD, bKash, Nagad, Visa & MC" },
 ];
 
 export function HomeTrustStrip() {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
+    <section aria-label="ShopEase guarantees" className="relative z-20 -mt-8 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-3 rounded-2xl border border-border/80 bg-surface/85 p-3 shadow-card backdrop-blur-xl sm:p-4 lg:grid-cols-4">
         {ITEMS.map((item) => {
           const Icon = item.icon;
           return (
-            <div key={item.title} className="flex items-center gap-3 rounded-2xl border border-border bg-surface p-4">
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
-                <Icon className="size-5" />
+            <div
+              key={item.title}
+              className="flex items-center gap-3 rounded-xl px-2.5 py-2 transition-colors hover:bg-surface-2/70"
+            >
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
+                <Icon className="size-5" aria-hidden="true" />
               </span>
-              <div>
-                <p className="text-sm font-semibold">{item.title}</p>
-                <p className="text-xs text-text-muted">{item.text}</p>
+              <div className="min-w-0">
+                <p className="truncate text-sm font-bold text-foreground">{item.title}</p>
+                <p className="truncate text-xs text-text-muted">{item.text}</p>
               </div>
             </div>
           );

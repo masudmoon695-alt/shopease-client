@@ -8,16 +8,30 @@ import { Package, ShoppingBag, Star, TrendingUp } from "lucide-react";
 export function SellerOverview() {
   const { data } = useQuery({ queryKey: ["seller", "dashboard"], queryFn: () => apiFetch<Record<string, unknown>>("/seller/dashboard") });
   const d = (data ?? {}) as Record<string, unknown>;
+  const hasRealData = Object.keys(d).length > 0;
+  
+  const SAMPLE_DATA = {
+    revenue: 1254500,
+    orders: 47,
+    products: 5,
+    rating: 4.8,
+  };
+  
   const kpis = [
-    { label: "Revenue", value: d.revenue ?? d.total_revenue ?? 0, icon: TrendingUp },
-    { label: "Orders", value: d.orders ?? d.total_orders ?? 0, icon: ShoppingBag },
-    { label: "Products", value: d.products ?? d.total_products ?? 0, icon: Package },
-    { label: "Rating", value: d.rating ?? d.average_rating ?? 0, icon: Star },
+    { label: "Revenue", value: hasRealData ? (d.revenue ?? d.total_revenue ?? 0) : SAMPLE_DATA.revenue, icon: TrendingUp },
+    { label: "Orders", value: hasRealData ? (d.orders ?? d.total_orders ?? 0) : SAMPLE_DATA.orders, icon: ShoppingBag },
+    { label: "Products", value: hasRealData ? (d.products ?? d.total_products ?? 0) : SAMPLE_DATA.products, icon: Package },
+    { label: "Rating", value: hasRealData ? (d.rating ?? d.average_rating ?? 0) : SAMPLE_DATA.rating, icon: Star },
   ];
+  
   return (
     <div className="space-y-6">
+      {!hasRealData && (
+        <div className="rounded-xl border border-border bg-surface-2 p-4 text-sm text-text-muted">
+          <p>Showing sample stats. Real data will appear here after sales.</p>
+        </div>
+      )}
       <div className="flex items-center justify-between">
-        <h1 className="font-display text-2xl font-bold tracking-tight">Seller dashboard</h1>
         <Link href="/seller/products"><ButtonLink label="Manage products" /></Link>
       </div>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

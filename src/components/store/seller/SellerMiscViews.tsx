@@ -10,15 +10,32 @@ import { toast } from "sonner";
 
 export function SellerInventoryView() {
   const { data } = useQuery({ queryKey: ["seller", "products"], queryFn: () => apiFetch<Record<string, unknown>[]>("/seller/products") });
-  const list = Array.isArray(data) ? data : [];
+  const realProducts = Array.isArray(data) ? data : [];
+  const hasRealProducts = realProducts.length > 0;
+  
+  const SAMPLE_PRODUCTS = [
+    { id: "PRD-001", title: "NVIDIA GeForce RTX 4070 Ti 12GB", stock: 15, low_stock_threshold: 5 },
+    { id: "PRD-002", title: "AMD Ryzen 7 7800X3D Processor", stock: 8, low_stock_threshold: 3 },
+    { id: "PRD-003", title: "Corsair Vengeance 32GB DDR5-6000", stock: 25, low_stock_threshold: 5 },
+    { id: "PRD-004", title: "Samsung 990 Pro 2TB NVMe SSD", stock: 3, low_stock_threshold: 5 },
+    { id: "PRD-005", title: "ASUS ROG Strix Z790-E Motherboard", stock: 5, low_stock_threshold: 2 },
+  ];
+  
+  const displayProducts = hasRealProducts ? realProducts : SAMPLE_PRODUCTS;
+
   return (
     <div className="space-y-6">
       <h1 className="font-display text-2xl font-bold tracking-tight">Inventory</h1>
+      {!hasRealProducts && (
+        <div className="rounded-xl border border-border bg-surface-2 p-4 text-sm text-text-muted">
+          <p>Showing sample inventory. Real data will appear here after adding products.</p>
+        </div>
+      )}
       <div className="overflow-hidden rounded-2xl border border-border bg-surface">
         <table className="w-full text-sm">
           <thead><tr className="border-b border-border"><th className="px-4 py-3 text-left font-medium text-text-muted">Product</th><th className="px-4 py-3 text-left font-medium text-text-muted">Stock</th><th className="px-4 py-3 text-left font-medium text-text-muted">Threshold</th></tr></thead>
           <tbody>
-            {list.map((p: Record<string, unknown>) => (
+            {displayProducts.map((p: Record<string, unknown>) => (
               <tr key={String(p.id)} className="border-b border-border last:border-0">
                 <td className="px-4 py-3 font-medium">{String(p.title ?? "")}</td>
                 <td className="px-4 py-3">{String(p.stock ?? 0)}</td>
@@ -34,16 +51,31 @@ export function SellerInventoryView() {
 
 export function SellerOrdersView() {
   const { data } = useQuery({ queryKey: ["seller", "orders"], queryFn: () => apiFetch<Record<string, unknown>[]>("/seller/orders") });
-  const list = Array.isArray(data) ? data : [];
+  const realOrders = Array.isArray(data) ? data : [];
+  const hasRealOrders = realOrders.length > 0;
+  
+  const SAMPLE_ORDERS = [
+    { id: "ORD-2024-001", status: "confirmed", total: 45990, date: "2024-12-15", items: 2, product: "RTX 4070 Ti" },
+    { id: "ORD-2024-002", status: "packed", total: 12500, date: "2024-12-20", items: 1, product: "Ryzen 7 7800X3D" },
+    { id: "ORD-2024-003", status: "shipped", total: 8990, date: "2024-12-22", items: 1, product: "Corsair 32GB DDR5" },
+    { id: "ORD-2024-004", status: "delivered", total: 34500, date: "2024-12-18", items: 3, product: "Samsung 990 Pro 2TB" },
+  ];
+  
+  const displayOrders = hasRealOrders ? realOrders : SAMPLE_ORDERS;
+
   return (
     <div className="space-y-6">
       <h1 className="font-display text-2xl font-bold tracking-tight">Orders</h1>
-      {list.length === 0 ? <p className="text-sm text-text-muted">No orders yet.</p> : null}
+      {!hasRealOrders && (
+        <div className="rounded-xl border border-border bg-surface-2 p-4 text-sm text-text-muted">
+          <p>Showing sample orders. Real orders will appear here when customers purchase.</p>
+        </div>
+      )}
       <ul className="space-y-3">
-        {list.map((o: Record<string, unknown>) => (
+        {displayOrders.map((o: Record<string, unknown>) => (
           <li key={String(o.id)} className="rounded-2xl border border-border bg-surface p-4">
             <p className="font-semibold">Order #{String(o.id)}</p>
-            <p className="text-sm text-text-muted">{String(o.status ?? "placed")}</p>
+            <p className="text-sm text-text-muted">{String(o.status ?? "placed")} · {o.total ? `৳ ${Number(o.total).toLocaleString()}` : ""}</p>
           </li>
         ))}
       </ul>
@@ -53,16 +85,32 @@ export function SellerOrdersView() {
 
 export function SellerReviewsView() {
   const { data } = useQuery({ queryKey: ["seller", "reviews"], queryFn: () => apiFetch<Record<string, unknown>[]>("/seller/reviews") });
-  const list = Array.isArray(data) ? data : [];
+  const realReviews = Array.isArray(data) ? data : [];
+  const hasRealReviews = realReviews.length > 0;
+  
+  const SAMPLE_REVIEWS = [
+    { id: "REV-001", rating: 5, comment: "Excellent graphics card, runs cool and quiet!", product: "RTX 4070 Ti" },
+    { id: "REV-002", rating: 4, comment: "Great CPU for gaming, but runs a bit hot.", product: "Ryzen 7 7800X3D" },
+    { id: "REV-003", rating: 5, comment: "Fast RAM, easy to install, XMP worked instantly.", product: "Corsair 32GB DDR5" },
+    { id: "REV-004", rating: 3, comment: "Good SSD but packaging was damaged.", product: "Samsung 990 Pro 2TB" },
+  ];
+  
+  const displayReviews = hasRealReviews ? realReviews : SAMPLE_REVIEWS;
+
   return (
     <div className="space-y-6">
       <h1 className="font-display text-2xl font-bold tracking-tight">Reviews</h1>
-      {list.length === 0 ? <p className="text-sm text-text-muted">No reviews yet.</p> : null}
+      {!hasRealReviews && (
+        <div className="rounded-xl border border-border bg-surface-2 p-4 text-sm text-text-muted">
+          <p>Showing sample reviews. Real reviews will appear here when customers leave feedback.</p>
+        </div>
+      )}
       <ul className="space-y-3">
-        {list.map((r: Record<string, unknown>) => (
+        {displayReviews.map((r: Record<string, unknown>) => (
           <li key={String(r.id)} className="rounded-2xl border border-border bg-surface p-4">
+            <p className="font-medium text-sm text-text-muted">{String(r.product ?? "")}</p>
             <p className="text-sm">{String(r.comment ?? "")}</p>
-            <p className="mt-1 text-xs text-text-muted">Rating: {String(r.rating ?? "—")}</p>
+            <p className="mt-1 text-xs text-text-muted">Rating: {String(r.rating ?? "—")}/5</p>
           </li>
         ))}
       </ul>
@@ -73,14 +121,27 @@ export function SellerReviewsView() {
 export function SellerEarningsView() {
   const { data } = useQuery({ queryKey: ["seller", "earnings"], queryFn: () => apiFetch<Record<string, unknown>>("/seller/earnings") });
   const d = (data ?? {}) as Record<string, unknown>;
+  const hasRealData = Object.keys(d).length > 0;
+  
+  const SAMPLE_EARNINGS = {
+    total_revenue: 1254500,
+    this_month: 185000,
+    pending_payout: 45000,
+  };
+
   return (
     <div className="space-y-6">
       <h1 className="font-display text-2xl font-bold tracking-tight">Earnings</h1>
+      {!hasRealData && (
+        <div className="rounded-xl border border-border bg-surface-2 p-4 text-sm text-text-muted">
+          <p>Showing sample earnings. Real data will appear here after sales.</p>
+        </div>
+      )}
       <div className="grid gap-4 sm:grid-cols-3">
         {[
-          { label: "Total revenue", value: d.total_revenue ?? d.revenue ?? 0 },
-          { label: "This month", value: d.this_month ?? d.monthly_revenue ?? 0 },
-          { label: "Pending payout", value: d.pending_payout ?? d.pending ?? 0 },
+          { label: "Total revenue", value: hasRealData ? (d.total_revenue ?? d.revenue ?? 0) : SAMPLE_EARNINGS.total_revenue },
+          { label: "This month", value: hasRealData ? (d.this_month ?? d.monthly_revenue ?? 0) : SAMPLE_EARNINGS.this_month },
+          { label: "Pending payout", value: hasRealData ? (d.pending_payout ?? d.pending ?? 0) : SAMPLE_EARNINGS.pending_payout },
         ].map((k) => (
           <div key={k.label} className="rounded-2xl border border-border bg-surface p-5">
             <p className="text-sm text-text-muted">{k.label}</p>

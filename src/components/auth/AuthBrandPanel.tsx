@@ -30,7 +30,7 @@ export function AuthBrandPanel({
   return (
     <aside
       className={cn(
-        "relative hidden overflow-hidden bg-gradient-to-br from-primary via-primary-2 to-accent text-white md:flex md:w-1/2 md:min-h-[560px]",
+        "relative hidden overflow-hidden bg-linear-to-br from-primary via-primary-2 to-accent text-white md:flex md:min-h-dvh",
         accent === "seller" && "from-emerald-600 via-teal-600 to-emerald-400",
         accent === "admin" && "from-slate-900 via-slate-800 to-indigo-950",
         className,

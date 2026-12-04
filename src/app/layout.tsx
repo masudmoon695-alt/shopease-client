@@ -39,6 +39,11 @@ export const metadata: Metadata = {
     images: ["/opengraph-image"],
   },
   metadataBase: new URL("http://localhost:3000"),
+  viewport: {
+    width: "device-width",
+    initialScale: 1,
+    maximumScale: 5,
+  },
 };
 
 export default function RootLayout({

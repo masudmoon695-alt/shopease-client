@@ -103,6 +103,13 @@ export function ProfileView() {
           <div>
             <p className="font-semibold">{user?.name ?? "Your name"}</p>
             <p className="text-sm text-text-muted">{user?.email}</p>
+            {user?.role && (
+              <span className="mt-1 inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium bg-primary-soft text-primary">
+                {user.role === "seller" && <span className="relative flex h-4 w-4"><span className="absolute inset-0 flex size-full items-center justify-center bg-emerald-500 rounded-full" /><span className="absolute inset-0 flex size-full items-center justify-center bg-emerald-600 rounded-full" /></span>}
+                {user.role === "admin" && <span className="relative flex h-4 w-4"><span className="absolute inset-0 flex size-full items-center justify-center bg-violet-500 rounded-full" /><span className="absolute inset-0 flex size-full items-center justify-center bg-violet-600 rounded-full" /></span>}
+                {user.role.charAt(0).toUpperCase() + user.role.slice(1)} Account
+              </span>
+            )}
           </div>
         </div>
 

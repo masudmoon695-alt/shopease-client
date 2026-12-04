@@ -67,17 +67,43 @@ export default function SellerSignupPage() {
       toast.success("Seller application submitted. Waiting for admin approval.");
       router.push("/seller");
     } catch (error) {
-      const message = (error as { message?: string })?.message ?? "Unable to submit seller application.";
-      toast.error(message);
+      const apiError = error as { status?: number; message?: string; retryAfter?: number };
+      if (apiError.status === 429) {
+        const seconds = apiError.retryAfter ?? 60;
+        toast.error(`Too many attempts. Try again in ${seconds} seconds.`);
+      } else {
+        const message = apiError.message ?? "Unable to submit seller application.";
+        toast.error(message);
+      }
     } finally {
       setLoading(false);
+    }
+  };
+
+  const google = async () => {
+    try {
+      const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+      const result = await apiFetch<{ url: string }>("/auth/sign-in/social", {
+        method: "POST",
+        body: {
+          provider: "google",
+          callbackURL: `${appUrl}/seller/signup?social=success`,
+          errorCallbackURL: `${appUrl}/seller/signup?error=google_failed`,
+          newUserCallbackURL: `${appUrl}/seller/signup?social=new`,
+        },
+      });
+      if (result?.url) {
+        window.location.href = result.url;
+      }
+    } catch {
+      toast.error("Google sign-in is unavailable right now.");
     }
   };
 
   return (
     <div className="grid min-h-dvh grid-cols-1 md:grid-cols-2">
       <AuthBrandPanel accent="seller" />
-      <div className="flex min-h-dvh flex-col items-center justify-center overflow-y-auto px-6 py-16 md:col-start-2 md:w-1/2 md:min-h-0 md:px-16">
+      <div className="flex min-h-dvh flex-col items-center justify-center overflow-y-auto bg-background px-6 py-12 sm:px-12 lg:px-16">
         <div className="w-full max-w-md">
           <h1 className="font-display text-3xl font-bold tracking-tight">Open your shop</h1>
           <p className="mt-2 text-sm text-text-muted">Sell genuine PC parts and laptops on ShopEase.</p>
@@ -135,6 +161,16 @@ export default function SellerSignupPage() {
               Submit seller application
             </Button>
           </form>
+
+          <div className="my-6 flex items-center gap-3">
+            <span className="h-px flex-1 bg-border" />
+            <span className="text-xs text-text-muted">OR</span>
+            <span className="h-px flex-1 bg-border" />
+          </div>
+
+          <Button type="button" variant="outline" size="lg" className="w-full" onClick={google}>
+            Continue with Google
+          </Button>
 
           <p className="mt-8 text-center text-sm text-text-muted">
             Already selling?{" "}

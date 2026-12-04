@@ -3,24 +3,34 @@
 import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { GitCompare } from "lucide-react";
-import { apiFetch } from "@/lib/api/client";
-import type { Product } from "@/lib/api/types";
-import { ProductCard } from "@/components/store/ProductCard";
+import { getProductsByIds } from "@/lib/api/products";
+import { useMounted } from "@/hooks/useMounted";
+import { ProductCard, ProductCardSkeleton } from "@/components/store/ProductCard";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
-import { Skeleton } from "@/components/ui/skeleton";
 import { useCompareStore } from "@/stores/useCompareStore";
 
 export function CompareView() {
+  const mounted = useMounted();
   const router = useRouter();
   const productIds = useCompareStore((s) => s.productIds);
   const clear = useCompareStore((s) => s.clear);
 
   const { data: products, isPending } = useQuery({
     queryKey: ["products", "by-ids", productIds.join(",")],
-    queryFn: () => apiFetch<Product[]>(`/products/by-ids?ids=${productIds.join(",")}`),
-    enabled: productIds.length > 0,
+    queryFn: () => getProductsByIds(productIds),
+    enabled: mounted && productIds.length > 0,
   });
+
+  if (!mounted) {
+    return (
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {Array.from({ length: 4 }).map((_, i) => (
+          <ProductCardSkeleton key={i} />
+        ))}
+      </div>
+    );
+  }
 
   if (productIds.length === 0) {
     return (
@@ -38,10 +48,7 @@ export function CompareView() {
     if (isPending) {
       return (
         <div className="grid gap-4 sm:grid-cols-2">
-          <div className="space-y-3 rounded-2xl border border-border bg-surface p-4">
-            <Skeleton className="aspect-square w-full rounded-xl" />
-            <Skeleton className="h-4 w-2/3" />
-          </div>
+          <ProductCardSkeleton />
         </div>
       );
     }
@@ -52,8 +59,10 @@ export function CompareView() {
     }
     return (
       <div className="space-y-4">
-        <p className="text-sm text-text-muted">Add up to 2 more products to compare side by side.</p>
-        <ProductCard product={product} />
+        <p className="text-sm text-text-muted">Add at least 1 more product to compare side by side.</p>
+        <div className="max-w-xs">
+          <ProductCard product={product} />
+        </div>
       </div>
     );
   }
@@ -62,10 +71,7 @@ export function CompareView() {
     return (
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {Array.from({ length: 4 }).map((_, i) => (
-          <div key={i} className="space-y-3 rounded-2xl border border-border bg-surface p-4">
-            <Skeleton className="aspect-square w-full rounded-xl" />
-            <Skeleton className="h-4 w-2/3" />
-          </div>
+          <ProductCardSkeleton key={i} />
         ))}
       </div>
     );
@@ -89,13 +95,15 @@ export function CompareView() {
         ))}
       </div>
       {allKeys.length > 0 ? (
-        <div className="overflow-hidden rounded-2xl border border-border bg-surface">
+        <div className="overflow-x-auto rounded-2xl border border-border bg-surface shadow-card">
           <table className="w-full text-sm">
             <thead>
               <tr>
-                <th className="w-40 border-b border-border px-5 py-3 text-left font-medium text-text-muted">Specification</th>
+                <th className="w-44 border-b border-border bg-surface-2/60 px-5 py-3 text-left font-bold text-text-muted">
+                  Specification
+                </th>
                 {columns.map((p) => (
-                  <th key={p.id} className="border-b border-border px-5 py-3 text-left font-semibold last:border-0">
+                  <th key={p.id} className="border-b border-border px-5 py-3 text-left font-display font-bold">
                     {p.title}
                   </th>
                 ))}
@@ -104,11 +112,11 @@ export function CompareView() {
             <tbody>
               {allKeys.map((key) => (
                 <tr key={key} className="border-b border-border last:border-0">
-                  <th scope="row" className="border-b border-border px-5 py-3 text-left font-medium text-text-muted last:border-0">
+                  <th scope="row" className="bg-surface-2/30 px-5 py-3 text-left font-semibold text-text-muted">
                     {key}
                   </th>
                   {columns.map((p) => (
-                    <td key={p.id} className="border-b border-border px-5 py-3 font-medium last:border-0">
+                    <td key={p.id} className="px-5 py-3 font-medium">
                       {String(p.specifications?.[key] ?? "—")}
                     </td>
                   ))}
@@ -119,9 +127,9 @@ export function CompareView() {
         </div>
       ) : null}
       <div className="flex justify-end">
-        <button type="button" onClick={clear} className="text-sm font-medium text-text-muted underline-offset-4 hover:underline">
+        <Button variant="ghost" size="sm" onClick={clear}>
           Clear comparison
-        </button>
+        </Button>
       </div>
     </div>
   );

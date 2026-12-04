@@ -30,8 +30,10 @@ export async function proxy(request: NextRequest) {
   const user = await getSessionUser(request);
   const role = typeof user?.role === "string" ? (user.role as string) : undefined;
 
-  const isSellerArea = pathname.startsWith("/seller") && pathname !== "/seller/signup";
-  const isAdminArea = pathname.startsWith("/admin");
+  const isSellerArea =
+    (pathname === "/seller" || pathname.startsWith("/seller/")) &&
+    pathname !== "/seller/signup";
+  const isAdminArea = pathname === "/admin" || pathname.startsWith("/admin/");
 
   if (isAdminArea) {
     if (!user) {
